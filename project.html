@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Event Management System — SPA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <img src="/mnt/data/e2e171b7-0ce6-4317-8c61-38c40bced2d7.jpg" alt="logo" onerror="this.style.display='none'">
+    <div>
+      <div class="title">Event Management System</div>
+      <div style="font-size:12px;opacity:0.9">Responsive multi-page frontend (SPA)</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input class="search" id="global-search" placeholder="Search across pages..." />
+    <button class="icon-btn" title="Notifications">🔔</button>
+    <button class="icon-btn" title="Profile">👤</button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <!-- Sidebar / Nav -->
+  <aside class="sidebar">
+    <nav class="nav" id="main-nav">
+      <a href="#dashboard" data-page="dashboard" class="active"><span class="icon">🏠</span><span>Dashboard</span></a>
+      <a href="#events" data-page="events"><span class="icon">📅</span><span>Events</span></a>
+      <a href="#organizers" data-page="organizers"><span class="icon">👥</span><span>Organizers</span></a>
+      <a href="#venues" data-page="venues"><span class="icon">📍</span><span>Venues</span></a>
+      <a href="#bookings" data-page="bookings"><span class="icon">📋</span><span>Bookings</span></a>
+      <a href="#reports" data-page="reports"><span class="icon">📊</span><span>Reports</span></a>
+      <a href="#settings" data-page="settings"><span class="icon">⚙️</span><span>Settings</span></a>
+    </nav>
+  </aside>
+
+  <!-- Main content -->
+  <main class="content">
+    <!-- Dashboard -->
+    <section id="dashboard" class="page active">
+      <div class="page-header">
+        <h2>Dashboard</h2>
+        <div>
+          <button class="btn btn-primary" id="btn-add-event-dashboard">+ Add Event</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi card">
+          <div style="font-size:20px;font-weight:700" id="kpi-events">0</div>
+          <div style="color:var(--muted)">Total Events</div>
+        </div>
+        <div class="kpi card">
+          <div style="font-size:20px;font-weight:700" id="kpi-capacity">0</div>
+          <div style="color:var(--muted)">Total Capacity</div>
+        </div>
+        <div class="kpi card">
+          <div style="font-size:20px;font-weight:700" id="kpi-tickets">0</div>
+          <div style="color:var(--muted)">Total Tickets</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Upcoming Events</h3>
+        <div id="dashboard-list"></div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <section id="events" class="page">
+      <div class="page-header">
+        <h2>Events</h2>
+        <div>
+          <button class="btn btn-ghost" id="export-events">Export CSV</button>
+          <button class="btn btn-primary" id="btn-add-event">+ Add Event</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center">
+          <input id="events-search" placeholder="Search events..." style="padding:8px;border-radius:8px;border:1px solid #ddd;width:300px">
+        </div>
+        <div style="overflow:auto">
+          <table id="events-table">
+            <thead>
+              <tr>
+                <th>Event ID</th><th>Event Name</th><th>Date</th><th>Time</th><th>Venue</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="events-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizers -->
+    <section id="organizers" class="page">
+      <div class="page-header">
+        <h2>Organizers</h2>
+        <div><button class="btn btn-primary" id="btn-add-organizer">+ Add Organizer</button></div>
+      </div>
+      <div class="card">
+        <div id="organizers-list"></div>
+      </div>
+    </section>
+
+    <!-- Venues -->
+    <section id="venues" class="page">
+      <div class="page-header">
+        <h2>Venues</h2>
+        <div><button class="btn btn-primary" id="btn-add-venue">+ Add Venue</button></div>
+      </div>
+      <div class="card">
+        <div id="venues-list"></div>
+      </div>
+    </section>
+
+    <!-- Bookings -->
+    <section id="bookings" class="page">
+      <div class="page-header">
+        <h2>Bookings</h2>
+      </div>
+      <div class="card">
+        <div id="bookings-list">No bookings yet</div>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports" class="page">
+      <div class="page-header">
+        <h2>Reports</h2>
+      </div>
+      <div class="card">
+        <div id="reports-area">Basic reporting tools will appear here.</div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="page">
+      <div class="page-header">
+        <h2>Settings</h2>
+      </div>
+      <div class="card">
+        <div id="settings-area">
+          <label>System Title</label>
+          <input id="system-title-input" value="Event Management System" />
+          <div style="margin-top:12px">
+            <button class="btn btn-primary" id="save-settings">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal: Add/Edit Event -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 id="modal-title">Add Event</h3>
+      <button id="modal-close" class="btn-ghost">✕</button>
+    </div>
+
+    <form id="event-form">
+      <input type="hidden" id="event-id" />
+      <div class="form-grid">
+        <div>
+          <label>Event Name *</label>
+          <input id="event-name" required />
+        </div>
+        <div>
+          <label>Venue *</label>
+          <input id="event-venue" required />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>Date *</label>
+          <input id="event-date" type="date" required />
+        </div>
+        <div>
+          <label>Time *</label>
+          <input id="event-time" type="time" required />
+        </div>
+      </div>
+
+      <div>
+        <label>Organizer</label>
+        <input id="event-organizer" />
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>Capacity</label>
+          <input id="event-capacity" type="number" min="1" />
+        </div>
+        <div>
+          <label>Status</label>
+          <select id="event-status">
+            <option>Pending</option><option>Confirmed</option><option>Cancelled</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label>Description</label>
+        <textarea id="event-description"></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="modal-save">Save Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="script.js"> </script>
+
+</body>
+</html>
